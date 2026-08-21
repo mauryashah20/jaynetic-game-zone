@@ -1,0 +1,205 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ── Letterbox cinematic reveal ── */
+.letterbox {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 50;
+  transform-origin: top center;
+  transform: scaleY(1);
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* ── Background ── */
+.bgWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.bg {
+  width: 100%;
+  height: 100%;
+  /* Rich gradient fallback — matches the shop's orange/green neon palette */
+  background-color: #0A0E1A;
+  background-image:
+    url('/images/hero_poster_wall.jpg'),
+    radial-gradient(ellipse at 20% 50%, rgba(255, 122, 26, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(57, 255, 106, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, #0A0E1A 0%, #1a0f1f 40%, #0d1a0f 100%);
+  background-size: cover, auto, auto, auto;
+  background-position: center, center, center, center;
+  filter: brightness(0.45) saturate(1.2);
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10, 14, 26, 0.85) 0%,
+    rgba(10, 14, 26, 0.4) 50%,
+    rgba(10, 14, 26, 0.6) 100%
+  );
+}
+
+.lightOrange {
+  position: absolute;
+  left: -10%;
+  top: 20%;
+  width: 45%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(255, 122, 26, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.lightGreen {
+  position: absolute;
+  right: 5%;
+  bottom: 10%;
+  width: 35%;
+  height: 45%;
+  background: radial-gradient(ellipse, rgba(57, 255, 106, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Content ── */
+.content {
+  position: relative;
+  z-index: 10;
+  padding: 8rem 0 5rem;
+  max-width: var(--container);
+}
+
+.label {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Headline ── */
+.headlineWrap {
+  margin-bottom: 1.5rem;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+.headlineAccent {
+  color: var(--orange);
+  text-shadow: var(--glow-orange);
+}
+
+/* Glitch effect */
+.glitchWrap {
+  position: relative;
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glitchWrap::before,
+  .glitchWrap::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .glitchWrap::before {
+    color: var(--neon-green);
+    animation: glitch-1 5s infinite step-start;
+    opacity: 0.4;
+  }
+  .glitchWrap::after {
+    color: var(--magenta);
+    animation: glitch-2 5s infinite step-start;
+    opacity: 0.35;
+  }
+}
+
+/* ── Subhead ── */
+.subhead {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 520px;
+  letter-spacing: 0.02em;
+}
+
+/* ── CTAs ── */
+.ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+/* ── Stats ── */
+.stats {
+  display: flex;
+  gap: 2.5rem;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.statVal {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.statLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Scroll hint ── */
+.scrollHint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+.scrollLine {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--orange), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; height: 50px; }
+  50%       { opacity: 0.4; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes scrollPulse { 0%, 100% { opacity: 1; } }
+}
+.scrollText {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .stats { gap: 1.5rem; }
+  .statVal { font-size: 1.3rem; }
+  .ctas { flex-direction: column; align-items: flex-start; }
+}

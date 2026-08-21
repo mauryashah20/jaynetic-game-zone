@@ -1,0 +1,196 @@
+.section {
+  background: var(--bg-base);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ── Feature side ── */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.accent { color: var(--orange); }
+.sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 420px;
+}
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.bullet {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+.bulletIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 122, 26, 0.1);
+  color: var(--orange);
+  border: 1px solid var(--border-orange);
+}
+.cta {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  text-decoration: none;
+  gap: 0.6rem;
+}
+
+/* ── Phone mockup ── */
+.phoneSide {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.phone {
+  width: 300px;
+  background: #1a1a2e;
+  border-radius: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+  position: relative;
+  z-index: 1;
+}
+.phoneTop {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 0 0.5rem;
+  background: #1a1a2e;
+}
+.phonePill {
+  width: 90px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+/* WA Header */
+.waHeader {
+  background: #075e54;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.waAvatar {
+  width: 36px;
+  height: 36px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.waName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+.waStatus {
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+/* Chat area */
+.chatArea {
+  background: #0d1117;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23ffffff05'/%3E%3C/svg%3E");
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 200px;
+}
+.bubble {
+  max-width: 80%;
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.bubbleUser {
+  background: #005c4b;
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.bubbleJaynetic {
+  background: #1f2937;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+/* Input bar */
+.inputBar {
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.inputPlaceholder {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+}
+.sendBtn {
+  width: 28px;
+  height: 28px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.phoneGlow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(37, 211, 102, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 40px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .phoneSide { display: none; }
+  .cta { width: 100%; justify-content: center; }
+}

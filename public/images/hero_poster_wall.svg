@@ -1,0 +1,209 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="corridorCeiling" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="50%" stop-color="#0f1626"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="30%" stop-color="#141c2e"/>
+      <stop offset="100%" stop-color="#080b12"/>
+    </linearGradient>
+    <linearGradient id="orangeWall" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A"/>
+      <stop offset="40%" stop-color="#E05B00"/>
+      <stop offset="100%" stop-color="#7A2800"/>
+    </linearGradient>
+    <linearGradient id="orangeGlowWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E4A" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FF5500" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#121826" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="neonGreenLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39FF6A"/>
+      <stop offset="50%" stop-color="#00FFA2"/>
+      <stop offset="100%" stop-color="#39FF6A"/>
+    </linearGradient>
+    <linearGradient id="gtaSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF1493"/>
+      <stop offset="45%" stop-color="#FF7A1A"/>
+      <stop offset="85%" stop-color="#2D114D"/>
+      <stop offset="100%" stop-color="#090514"/>
+    </linearGradient>
+    <linearGradient id="wweBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#990022"/>
+      <stop offset="50%" stop-color="#33000C"/>
+      <stop offset="100%" stop-color="#110004"/>
+    </linearGradient>
+    <linearGradient id="venomBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f"/>
+      <stop offset="40%" stop-color="#1c122c"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <linearGradient id="codBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2c1a"/>
+      <stop offset="60%" stop-color="#10190e"/>
+      <stop offset="100%" stop-color="#050804"/>
+    </linearGradient>
+    <linearGradient id="racingBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0055FF"/>
+      <stop offset="50%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#11052C"/>
+    </linearGradient>
+
+    <!-- Filters for Bloom/Glow -->
+    <filter id="orangeBloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25" result="blur1"/>
+      <feGaussianBlur stdDeviation="60" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="greenBloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur1"/>
+      <feGaussianBlur stdDeviation="40" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="crtScan" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.95" numOctaves="1" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0" result="scan"/>
+      <feComposite in="SourceGraphic" in2="scan" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1920" height="1080" fill="#0A0E1A"/>
+
+  <!-- PERSPECTIVE CORRIDOR WALLS -->
+  <!-- Left Orange Feature Wall -->
+  <path d="M 0 0 L 720 320 L 720 840 L 0 1080 Z" fill="url(#orangeWall)" opacity="0.95"/>
+  <path d="M 0 0 L 720 320 L 720 840 L 0 1080 Z" fill="url(#orangeGlowWall)"/>
+
+  <!-- Orange Wall Accent Slats / Architectural Stripes -->
+  <path d="M 60 40 L 140 80 L 140 1020 L 60 1060 Z" fill="#FFA34D" opacity="0.3"/>
+  <path d="M 220 120 L 300 160 L 300 960 L 220 1000 Z" fill="#FF7A1A" opacity="0.4"/>
+  <path d="M 380 200 L 460 235 L 460 900 L 380 940 Z" fill="#FF5500" opacity="0.5"/>
+  <path d="M 540 265 L 610 290 L 610 860 L 540 885 Z" fill="#FFA34D" opacity="0.4"/>
+
+  <!-- Ceiling -->
+  <path d="M 0 0 L 1920 0 L 1260 320 L 720 320 Z" fill="url(#corridorCeiling)"/>
+  <!-- Floor with reflections -->
+  <path d="M 0 1080 L 720 840 L 1260 840 L 1920 1080 Z" fill="url(#floorGrad)"/>
+
+  <!-- Right Darker Wall -->
+  <path d="M 1920 0 L 1260 320 L 1260 840 L 1920 1080 Z" fill="#101726"/>
+  <path d="M 1920 0 L 1260 320 L 1260 840 L 1920 1080 Z" fill="radial-gradient(ellipse at 80% 50%, rgba(57,255,106,0.15) 0%, transparent 80%)"/>
+
+  <!-- End of Corridor Focal Portal / Archway -->
+  <rect x="720" y="320" width="540" height="520" fill="#0E1422"/>
+  <!-- Jaynetic Logo Neon Sign at end of corridor -->
+  <g transform="translate(990, 430)">
+    <rect x="-180" y="-45" width="360" height="90" rx="14" fill="#0A0E1A" stroke="#FF7A1A" stroke-width="3" filter="url(#orangeBloom)"/>
+    <text x="0" y="10" font-family="'Impact', 'Arial Black', sans-serif" font-size="38" font-weight="900" fill="#FF7A1A" text-anchor="middle" letter-spacing="4" filter="url(#orangeBloom)">JAYNETIC</text>
+    <text x="0" y="32" font-family="'Courier New', monospace" font-size="14" font-weight="700" fill="#39FF6A" text-anchor="middle" letter-spacing="6">GAME ZONE</text>
+  </g>
+
+  <!-- Dual TV Setup at end of corridor with game footage -->
+  <rect x="750" y="520" width="220" height="135" rx="6" fill="#000" stroke="#222" stroke-width="4"/>
+  <rect x="756" y="526" width="208" height="123" rx="4" fill="url(#gtaSky)"/>
+  <text x="860" y="590" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#FFF" text-anchor="middle" filter="url(#orangeBloom)">GTA VI</text>
+
+  <rect x="1010" y="520" width="220" height="135" rx="6" fill="#000" stroke="#222" stroke-width="4"/>
+  <rect x="1016" y="526" width="208" height="123" rx="4" fill="url(#wweBg)"/>
+  <text x="1120" y="590" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#FFD700" text-anchor="middle">WWE 2K26</text>
+
+  <!-- PS5 Consoles glowing white/blue on pedestals -->
+  <g transform="translate(830, 690)">
+    <rect x="0" y="0" width="60" height="20" rx="4" fill="#1e2538"/>
+    <path d="M 15 0 L 22 -35 L 38 -35 L 45 0 Z" fill="#F0F4F8"/>
+    <line x1="30" y1="-32" x2="30" y2="0" stroke="#0088FF" stroke-width="3"/>
+  </g>
+  <g transform="translate(1090, 690)">
+    <rect x="0" y="0" width="60" height="20" rx="4" fill="#1e2538"/>
+    <path d="M 15 0 L 22 -35 L 38 -35 L 45 0 Z" fill="#F0F4F8"/>
+    <line x1="30" y1="-32" x2="30" y2="0" stroke="#0088FF" stroke-width="3"/>
+  </g>
+
+  <!-- Neon Green Floor Strips (Uplighting) -->
+  <line x1="0" y1="1080" x2="720" y2="840" stroke="#39FF6A" stroke-width="8" filter="url(#greenBloom)"/>
+  <line x1="1920" y1="1080" x2="1260" y2="840" stroke="#39FF6A" stroke-width="8" filter="url(#greenBloom)"/>
+  <line x1="720" y1="840" x2="1260" y2="840" stroke="#39FF6A" stroke-width="5" filter="url(#greenBloom)"/>
+
+  <!-- Orange Ceiling Uplight Strips -->
+  <line x1="0" y1="0" x2="720" y2="320" stroke="#FF7A1A" stroke-width="6" filter="url(#orangeBloom)"/>
+  <line x1="1920" y1="0" x2="1260" y2="320" stroke="#FF7A1A" stroke-width="6" filter="url(#orangeBloom)"/>
+
+  <!-- POSTER FRAMES ON WALLS (Left & Right in perspective) -->
+  <!-- Left Wall Poster 1: VENOM -->
+  <g transform="matrix(0.85 0.38 0 0.88 120 180)">
+    <rect x="0" y="0" width="160" height="260" rx="6" fill="#000" stroke="#FF7A1A" stroke-width="5"/>
+    <rect x="8" y="8" width="144" height="244" rx="4" fill="url(#venomBg)"/>
+    <!-- Venom Eyes & Fangs Art -->
+    <path d="M 30 70 Q 60 50 75 90 Q 55 110 30 70 Z" fill="#FFF" filter="url(#greenBloom)"/>
+    <path d="M 120 70 Q 90 50 75 90 Q 95 110 120 70 Z" fill="#FFF" filter="url(#greenBloom)"/>
+    <path d="M 35 130 Q 75 200 115 130 Q 75 160 35 130 Z" fill="#880022"/>
+    <text x="75" y="225" font-family="'Impact', Arial Black" font-size="22" fill="#FFF" text-anchor="middle" letter-spacing="2">VENOM</text>
+  </g>
+
+  <!-- Left Wall Poster 2: GTA VI -->
+  <g transform="matrix(0.88 0.36 0 0.9 360 270)">
+    <rect x="0" y="0" width="160" height="250" rx="6" fill="#000" stroke="#FF7A1A" stroke-width="4"/>
+    <rect x="6" y="6" width="148" height="238" rx="4" fill="url(#gtaSky)"/>
+    <!-- Palm trees & sunset -->
+    <circle cx="75" cy="110" r="45" fill="#FFE066" opacity="0.9"/>
+    <path d="M 30 200 Q 75 140 120 200 Z" fill="#11052C"/>
+    <path d="M 120 200 Q 115 130 90 120 Q 130 110 140 130 Z" fill="#090514"/>
+    <text x="75" y="65" font-family="'Arial Black', sans-serif" font-size="28" font-weight="900" fill="#FFF" text-anchor="middle" font-style="italic" filter="url(#orangeBloom)">GTA VI</text>
+    <text x="75" y="225" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FF99C8" text-anchor="middle" letter-spacing="3">VICE CITY</text>
+  </g>
+
+  <!-- Right Wall Poster 1: THE CREW MOTORFEST -->
+  <g transform="matrix(0.85 -0.38 0 0.88 1520 220)">
+    <rect x="0" y="0" width="170" height="260" rx="6" fill="#000" stroke="#39FF6A" stroke-width="5"/>
+    <rect x="8" y="8" width="154" height="244" rx="4" fill="url(#racingBg)"/>
+    <!-- Supercar front graphic -->
+    <path d="M 25 140 Q 80 110 135 140 L 145 180 L 15 180 Z" fill="#FF7A1A"/>
+    <circle cx="45" cy="155" r="8" fill="#39FF6A" filter="url(#greenBloom)"/>
+    <circle cx="115" cy="155" r="8" fill="#39FF6A" filter="url(#greenBloom)"/>
+    <text x="80" y="60" font-family="'Impact', Arial" font-size="18" fill="#FFF" text-anchor="middle" letter-spacing="1">THE CREW</text>
+    <text x="80" y="85" font-family="'Arial Black', sans-serif" font-size="20" fill="#39FF6A" text-anchor="middle" font-style="italic" filter="url(#greenBloom)">MOTORFEST</text>
+  </g>
+
+  <!-- Right Wall Poster 2: CALL OF DUTY -->
+  <g transform="matrix(0.88 -0.35 0 0.9 1280 340)">
+    <rect x="0" y="0" width="150" height="240" rx="6" fill="#000" stroke="#FF7A1A" stroke-width="4"/>
+    <rect x="6" y="6" width="138" height="228" rx="4" fill="url(#codBg)"/>
+    <!-- Skull & NVG graphic -->
+    <circle cx="70" cy="100" r="30" fill="#39FF6A" opacity="0.3" filter="url(#greenBloom)"/>
+    <text x="70" y="60" font-family="'Impact', sans-serif" font-size="22" fill="#FFF" text-anchor="middle" letter-spacing="2">CALL OF DUTY</text>
+    <text x="70" y="140" font-family="'Courier New', monospace" font-size="14" fill="#39FF6A" text-anchor="middle" font-weight="700">BLACK OPS</text>
+  </g>
+
+  <!-- Bean Bags Foreground in corridor -->
+  <g transform="translate(680, 810)">
+    <!-- Orange bean bag -->
+    <ellipse cx="60" cy="70" rx="90" ry="55" fill="#D95500"/>
+    <ellipse cx="60" cy="55" rx="70" ry="40" fill="#FF7A1A"/>
+    <path d="M 20 45 Q 60 20 100 45 Q 60 70 20 45 Z" fill="#FFA34D"/>
+  </g>
+  <g transform="translate(1120, 810)">
+    <!-- Black/Green bean bag -->
+    <ellipse cx="60" cy="70" rx="90" ry="55" fill="#0F172A"/>
+    <ellipse cx="60" cy="55" rx="70" ry="40" fill="#1E293B" stroke="#39FF6A" stroke-width="2"/>
+    <path d="M 20 45 Q 60 20 100 45 Q 60 70 20 45 Z" fill="#334155"/>
+  </g>
+
+  <!-- Ambient Light Rays & Dust Motes -->
+  <circle cx="990" cy="430" r="450" fill="radial-gradient(circle, rgba(255,122,26,0.18) 0%, transparent 70%)" pointer-events="none"/>
+  <circle cx="300" cy="600" r="350" fill="radial-gradient(circle, rgba(255,122,26,0.15) 0%, transparent 70%)" pointer-events="none"/>
+  <circle cx="1600" cy="600" r="350" fill="radial-gradient(circle, rgba(57,255,106,0.12) 0%, transparent 70%)" pointer-events="none"/>
+</svg>

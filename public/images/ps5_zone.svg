@@ -1,0 +1,102 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="ps5Wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7A1A"/>
+      <stop offset="60%" stop-color="#9E3A00"/>
+      <stop offset="100%" stop-color="#0A0E1A"/>
+    </linearGradient>
+    <linearGradient id="tvGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A00E0"/>
+      <stop offset="100%" stop-color="#8E2DE2"/>
+    </linearGradient>
+    <filter id="bloom">
+      <feGaussianBlur stdDeviation="20" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Room background with orange feature wall -->
+  <rect width="1600" height="900" fill="#0A0E1A"/>
+  <rect x="0" y="0" width="1600" height="650" fill="url(#ps5Wall)"/>
+  <rect x="0" y="650" width="1600" height="250" fill="#080C16"/>
+
+  <!-- Orange Wall Architectural Panels -->
+  <rect x="80" y="40" width="320" height="560" rx="8" fill="#FF8F3D" opacity="0.3"/>
+  <rect x="440" y="40" width="720" height="560" rx="8" fill="#FFA34D" opacity="0.15" stroke="#FF7A1A" stroke-width="2"/>
+  <rect x="1200" y="40" width="320" height="560" rx="8" fill="#FF8F3D" opacity="0.3"/>
+
+  <!-- LED backlight behind TVs -->
+  <ellipse cx="800" cy="300" rx="600" ry="250" fill="#FF7A1A" opacity="0.4" filter="url(#bloom)"/>
+  <ellipse cx="800" cy="300" rx="400" ry="180" fill="#39FF6A" opacity="0.25" filter="url(#bloom)"/>
+
+  <!-- DUAL 55" SCREENS -->
+  <!-- Left Screen: WWE 2K26 -->
+  <g transform="translate(240, 120)">
+    <rect x="-10" y="-10" width="520" height="310" rx="14" fill="#000" stroke="#FF7A1A" stroke-width="4"/>
+    <rect x="0" y="0" width="500" height="290" rx="10" fill="#800020"/>
+    <!-- Championship Ring / Wrestlers art -->
+    <path d="M 0 180 L 250 80 L 500 180 L 250 280 Z" fill="#FFE066" opacity="0.3"/>
+    <circle cx="250" cy="140" r="60" fill="#FFD700" filter="url(#bloom)"/>
+    <text x="250" y="130" font-family="'Impact', Arial Black" font-size="42" fill="#000" text-anchor="middle">WWE</text>
+    <text x="250" y="170" font-family="'Impact', Arial Black" font-size="34" fill="#800020" text-anchor="middle">2K26</text>
+    <text x="250" y="240" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#FFF" text-anchor="middle" letter-spacing="4">DUAL 55" 4K OLED</text>
+  </g>
+
+  <!-- Right Screen: GTA VI -->
+  <g transform="translate(840, 120)">
+    <rect x="-10" y="-10" width="520" height="310" rx="14" fill="#000" stroke="#39FF6A" stroke-width="4"/>
+    <rect x="0" y="0" width="500" height="290" rx="10" fill="url(#tvGlow)"/>
+    <!-- Vice City skyline & sun -->
+    <circle cx="250" cy="130" r="70" fill="#FF7A1A" filter="url(#bloom)"/>
+    <path d="M 50 240 L 100 160 L 140 240 L 200 130 L 280 240 L 360 170 L 450 240 Z" fill="#120324"/>
+    <text x="250" y="140" font-family="'Arial Black', sans-serif" font-size="52" font-weight="900" fill="#FFF" font-style="italic" text-anchor="middle" filter="url(#bloom)">GTA VI</text>
+    <text x="250" y="240" font-family="'Courier New', monospace" font-size="16" font-weight="700" fill="#39FF6A" text-anchor="middle" letter-spacing="4">120 FPS SMOOTH</text>
+  </g>
+
+  <!-- Floating Shelf with PS5 Consoles -->
+  <rect x="300" y="470" width="1000" height="24" rx="4" fill="#161D2F" stroke="#252E42" stroke-width="2"/>
+  <line x1="300" y1="494" x2="1300" y2="494" stroke="#39FF6A" stroke-width="4" filter="url(#bloom)"/>
+
+  <!-- Left PS5 Console -->
+  <g transform="translate(460, 360)">
+    <path d="M 20 110 L 32 0 L 68 0 L 80 110 Z" fill="#F8FAFC" filter="url(#bloom)"/>
+    <path d="M 32 110 L 40 0 L 60 0 L 68 110 Z" fill="#0A0E1A"/>
+    <line x1="50" y1="10" x2="50" y2="100" stroke="#0070D1" stroke-width="4" filter="url(#bloom)"/>
+  </g>
+
+  <!-- Right PS5 Console -->
+  <g transform="translate(1060, 360)">
+    <path d="M 20 110 L 32 0 L 68 0 L 80 110 Z" fill="#F8FAFC" filter="url(#bloom)"/>
+    <path d="M 32 110 L 40 0 L 60 0 L 68 110 Z" fill="#0A0E1A"/>
+    <line x1="50" y1="10" x2="50" y2="100" stroke="#0070D1" stroke-width="4" filter="url(#bloom)"/>
+  </g>
+
+  <!-- DualSense Wireless Controllers resting on shelf -->
+  <g transform="translate(680, 430)">
+    <path d="M 20 30 Q 50 10 80 30 Q 95 60 85 75 Q 75 80 65 60 Q 50 65 35 60 Q 25 80 15 75 Q 5 60 20 30 Z" fill="#F8FAFC"/>
+    <circle cx="35" cy="45" r="6" fill="#0A0E1A"/>
+    <circle cx="65" cy="45" r="6" fill="#0A0E1A"/>
+    <path d="M 40 32 Q 50 35 60 32" stroke="#0070D1" stroke-width="2"/>
+  </g>
+  <g transform="translate(820, 430)">
+    <path d="M 20 30 Q 50 10 80 30 Q 95 60 85 75 Q 75 80 65 60 Q 50 65 35 60 Q 25 80 15 75 Q 5 60 20 30 Z" fill="#FF7A1A"/>
+    <circle cx="35" cy="45" r="6" fill="#0A0E1A"/>
+    <circle cx="65" cy="45" r="6" fill="#0A0E1A"/>
+    <path d="M 40 32 Q 50 35 60 32" stroke="#FFF" stroke-width="2"/>
+  </g>
+
+  <!-- Deluxe Bean Bag Chairs in Front -->
+  <!-- Left Orange Bean Bag -->
+  <g transform="translate(320, 600)">
+    <ellipse cx="140" cy="140" rx="160" ry="100" fill="#C44E00"/>
+    <ellipse cx="140" cy="120" rx="130" ry="80" fill="#FF7A1A"/>
+    <path d="M 60 90 Q 140 50 220 90 Q 140 140 60 90 Z" fill="#FFA34D"/>
+  </g>
+  <!-- Right Dark Navy / Neon Green Stitched Bean Bag -->
+  <g transform="translate(980, 600)">
+    <ellipse cx="140" cy="140" rx="160" ry="100" fill="#090D18"/>
+    <ellipse cx="140" cy="120" rx="130" ry="80" fill="#161F33" stroke="#39FF6A" stroke-width="3"/>
+    <path d="M 60 90 Q 140 50 220 90 Q 140 140 60 90 Z" fill="#243252"/>
+  </g>
+</svg>

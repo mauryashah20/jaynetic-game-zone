@@ -1,0 +1,61 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <defs>
+    <linearGradient id="atmOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A1A"/>
+      <stop offset="50%" stop-color="#FF4D00"/>
+      <stop offset="100%" stop-color="#801800"/>
+    </linearGradient>
+    <filter id="atmBloom">
+      <feGaussianBlur stdDeviation="30" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Moody Base -->
+  <rect width="1600" height="1200" fill="#070A12"/>
+
+  <!-- Left Wall Neon Orange Glow -->
+  <path d="M 0 0 L 580 380 L 580 940 L 0 1200 Z" fill="url(#atmOrange)"/>
+  <!-- Ambient Orange Glow Pool -->
+  <circle cx="280" cy="650" r="380" fill="#FF7A1A" opacity="0.3" filter="url(#atmBloom)"/>
+
+  <!-- Ceiling with Recessed Black Light Strips -->
+  <path d="M 0 0 L 1600 0 L 1020 380 L 580 380 Z" fill="#0B0F1D"/>
+  <line x1="0" y1="0" x2="580" y2="380" stroke="#FF7A1A" stroke-width="6" filter="url(#atmBloom)"/>
+  <line x1="1600" y1="0" x2="1020" y2="380" stroke="#FF2E63" stroke-width="6" filter="url(#atmBloom)"/>
+
+  <!-- Floor with Wet Neon Reflections -->
+  <path d="M 0 1200 L 580 940 L 1020 940 L 1600 1200 Z" fill="#090D18"/>
+  <line x1="0" y1="1200" x2="580" y2="940" stroke="#39FF6A" stroke-width="10" filter="url(#atmBloom)"/>
+  <line x1="1600" y1="1200" x2="1020" y2="940" stroke="#39FF6A" stroke-width="10" filter="url(#atmBloom)"/>
+
+  <!-- Back Corridor Wall with Glowing Portal & Jaynetic Emblem -->
+  <rect x="580" y="380" width="440" height="560" fill="#121828" stroke="#FF7A1A" stroke-width="4"/>
+  <g transform="translate(800, 560)">
+    <circle cx="0" cy="0" r="110" fill="#0A0E1A" stroke="#39FF6A" stroke-width="4" filter="url(#atmBloom)"/>
+    <text x="0" y="25" font-family="'Impact', Arial Black" font-size="72" font-weight="900" fill="#FF7A1A" text-anchor="middle" filter="url(#atmBloom)">J</text>
+    <text x="0" y="65" font-family="'Courier New', monospace" font-size="14" font-weight="700" fill="#39FF6A" text-anchor="middle" letter-spacing="4">VADODARA</text>
+  </g>
+
+  <!-- Large Game Posters on Corridor Walls -->
+  <!-- Venom poster left -->
+  <g transform="matrix(0.8 0.4 0 0.85 100 240)">
+    <rect x="0" y="0" width="180" height="280" rx="8" fill="#000" stroke="#FF7A1A" stroke-width="6"/>
+    <rect x="10" y="10" width="160" height="260" rx="6" fill="#12051E"/>
+    <text x="90" y="140" font-family="'Impact'" font-size="32" fill="#FFF" text-anchor="middle">VENOM</text>
+    <text x="90" y="180" font-family="sans-serif" font-size="14" fill="#39FF6A" text-anchor="middle" letter-spacing="3">PS5 EXCLUSIVE</text>
+  </g>
+
+  <!-- GTA VI poster right -->
+  <g transform="matrix(0.8 -0.4 0 0.85 1250 320)">
+    <rect x="0" y="0" width="180" height="280" rx="8" fill="#000" stroke="#FF2E63" stroke-width="6"/>
+    <rect x="10" y="10" width="160" height="260" rx="6" fill="#200A18"/>
+    <text x="90" y="140" font-family="'Arial Black'" font-size="34" fill="#FF7A1A" text-anchor="middle" font-style="italic">GTA VI</text>
+    <text x="90" y="180" font-family="sans-serif" font-size="14" fill="#FF2E63" text-anchor="middle" letter-spacing="3">VICE CITY</text>
+  </g>
+
+  <!-- Neon Corridor Overhead Lights -->
+  <rect x="700" y="380" width="200" height="8" fill="#FF7A1A" filter="url(#atmBloom)"/>
+  <rect x="700" y="440" width="200" height="6" fill="#39FF6A" filter="url(#atmBloom)"/>
+</svg>

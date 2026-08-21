@@ -1,0 +1,179 @@
+.section {
+  background: var(--bg-panel);
+  border-top: 1px solid rgba(255, 46, 99, 0.2);
+  border-bottom: 1px solid rgba(255, 46, 99, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* CRT glow veil */
+.crtVeil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 46, 99, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 122, 26, 0.07) 0%, transparent 60%);
+  pointer-events: none;
+  animation: flicker 8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crtVeil { animation: none; }
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  background: var(--magenta-dim);
+  border: 1px solid rgba(255, 46, 99, 0.3);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  animation: flicker 4s ease-in-out infinite;
+}
+.liveSession {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.liveDot {
+  width: 6px;
+  height: 6px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--neon-green);
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.timer {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--neon-green);
+  letter-spacing: 0.1em;
+}
+
+/* ── Tagline ── */
+.tagline {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1;
+  margin-bottom: 2.5rem;
+  font-weight: 700;
+}
+.price {
+  color: var(--orange);
+  text-shadow: var(--glow-orange);
+  animation: flicker 6s ease-in-out infinite;
+  font-size: clamp(3rem, 9vw, 7rem);
+}
+
+/* ── Rate board ── */
+.rateBoard {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 122, 26, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+.rateRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: center;
+  gap: 1rem;
+}
+.rateRow:last-child { border-bottom: none; }
+
+.rateHeader {
+  background: rgba(255, 122, 26, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.serviceName {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.rateVal {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.rateValHour {
+  color: var(--orange);
+  text-shadow: 0 0 20px rgba(255, 122, 26, 0.5);
+  font-size: 1.8rem;
+}
+
+/* ── Microcopy ── */
+.microcopy {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+
+/* ── CTA ── */
+.cta {
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+/* ── Ticker ── */
+.tickerWrap {
+  overflow: hidden;
+  margin-top: 3rem;
+  padding: 0.75rem 0;
+  background: rgba(255, 122, 26, 0.08);
+  border-top: 1px solid var(--border-orange);
+  border-bottom: 1px solid var(--border-orange);
+}
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee-scroll 20s linear infinite;
+  gap: 0;
+}
+.ticker span {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  padding-right: 3rem;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker { animation: none; }
+  .price  { animation: none; }
+  .badge  { animation: none; }
+  .crtVeil { animation: none; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+  .rateRow { padding: 0.9rem 1rem; }
+  .rateValHour { font-size: 1.4rem; }
+}

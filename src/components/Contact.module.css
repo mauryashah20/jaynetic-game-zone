@@ -1,0 +1,180 @@
+.footer {
+  background: var(--bg-panel);
+}
+
+/* ── CTA Band ── */
+.ctaBand {
+  background: linear-gradient(135deg, rgba(255, 122, 26, 0.12) 0%, rgba(10, 14, 26, 0) 60%);
+  border-top: 1px solid var(--border-orange);
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.ctaHeading {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.ctaAccent { color: var(--orange); }
+.ctaSub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+.ctaBtn {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  padding: 1rem 2.25rem;
+  text-decoration: none;
+  gap: 0.6rem;
+}
+
+/* ── Main footer ── */
+.main {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.mainInner {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1.2fr 1.5fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.easterEggCol {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand col */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+}
+.logoJ { color: var(--orange); text-shadow: 0 0 20px var(--orange); }
+.logoSub {
+  font-size: 0.5rem;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  margin-left: 0.6rem;
+  align-self: center;
+}
+.tagline {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 260px;
+}
+
+/* Socials */
+.socials {
+  display: flex;
+  gap: 0.6rem;
+}
+.socialBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.socialBtn:hover {
+  background: color-mix(in srgb, var(--social-color, var(--orange)) 15%, transparent);
+  border-color: color-mix(in srgb, var(--social-color, var(--orange)) 40%, transparent);
+  color: var(--social-color, var(--orange));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--social-color, var(--orange)) 30%, transparent);
+}
+
+/* Links col */
+.linksCol,
+.contactCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.colLabel {
+  margin-bottom: 0.5rem;
+}
+.footerLink {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: color var(--dur-fast);
+  display: block;
+  padding: 0.15rem 0;
+}
+.footerLink:hover { color: var(--text-primary); }
+
+/* Contact col */
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.contactIcon {
+  color: var(--orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.contactVal {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  transition: color var(--dur-fast);
+}
+a.contactVal:hover { color: var(--orange); }
+
+/* ── Bottom bar ── */
+.bottomBar {
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.25rem 0;
+}
+.bottomInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.copyright, .madeWith {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .mainInner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brandCol { grid-column: span 2; }
+  .easterEggCol { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .mainInner { grid-template-columns: 1fr; }
+  .brandCol  { grid-column: span 1; }
+  .easterEggCol { grid-column: span 1; }
+  .ctaInner  { flex-direction: column; }
+  .ctaBtn    { width: 100%; justify-content: center; }
+}

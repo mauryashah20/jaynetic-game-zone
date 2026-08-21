@@ -1,0 +1,52 @@
+.wrapper {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  transition: border-color var(--dur-mid), box-shadow var(--dur-mid);
+  cursor: grab;
+}
+.wrapper:hover {
+  border-color: var(--border-orange);
+  box-shadow: 0 0 35px rgba(255, 122, 26, 0.2), 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.canvasContainer {
+  width: 100%;
+  height: 200px;
+  position: relative;
+}
+
+.labelWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hint {
+  font-size: 0.65rem;
+  color: var(--neon-green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

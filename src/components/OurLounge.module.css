@@ -1,0 +1,106 @@
+.section {
+  background: var(--bg-base);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* ── Image ── */
+.imageWrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible;
+}
+.image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background-image: url('/images/atmosphere_corridor.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border-subtle);
+}
+.imageGlow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255, 122, 26, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 16px;
+}
+.imageBadge {
+  position: absolute;
+  bottom: -1rem;
+  right: -1rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-orange);
+  border-radius: 100px;
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon-green);
+  letter-spacing: 0.1em;
+}
+.liveDot {
+  width: 8px;
+  height: 8px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  animation: livePulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--neon-green);
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── Text ── */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.heading {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.1;
+}
+.accentLine {
+  color: var(--orange);
+}
+.body {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 480px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(255, 122, 26, 0.1);
+  border: 1px solid var(--border-orange);
+  padding: 0.35rem 0.8rem;
+  border-radius: 100px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
